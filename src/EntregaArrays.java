@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class EntregaArrays {
     public static void main(String[] args) {
-        EliminarPosicion();
+        Tienda();
 
     }
     //2.5
@@ -74,6 +74,79 @@ public class EntregaArrays {
             ocupados--;
         }
         System.out.println(Arrays.toString(list));
+    }
+
+    //3.6
+    public static void Tienda(){
+        String productos [] = new String[5];
+        double precios [] = new double [5];
+        int stock [] = new int [5];
+        int ocupados = 5;
+
+        productos[0] = "Teclado";
+        productos[1] = "Pantalla";
+        productos[2] = "Mando";
+        productos[3] = "Cascos";
+        productos[4] = "Raton";
+
+        precios[0] = 30;
+        precios[1] = 120;
+        precios[2] = 20;
+        precios[3] = 25;
+        precios[4] = 100;
+
+        stock[0] = 3;
+        stock[1] = 10;
+        stock[2] = 20;
+        stock[3] = 40;
+        stock[4] = 9;
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.printf("%-20s %-12s %-10s%n", "Producto", "Precio", "Stock");
+        System.out.println("------------------------------------------------------");
+        for (int i = 0; i < ocupados; i++) {
+            System.out.printf("%-20s %-12.2f %-10d%n",
+                    productos[i], precios[i], stock[i]);
+        }
+        System.out.println("Introduce un producto");
+        String buscar = sc.nextLine();
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < ocupados; i++) {
+            if (productos[i].equalsIgnoreCase(buscar)){
+                System.out.println("Precios: " + precios[i]);
+                System.out.println("Stock: " + stock[i]);
+                encontrado = true;
+            }
+        }
+        if (!encontrado){
+            System.out.println("Producto no encontrado");
+        }
+        int caro = 0;
+        int menor = 0;
+
+        for (int i = 1; i < ocupados ; i++) {
+            if (precios[i] > precios[caro]){
+                caro = i;
+            }
+            if (stock[i] < stock[menor]){
+                menor = i;
+            }
+        }
+
+        System.out.println("El producto mas caro es: " + productos[caro]);
+        System.out.println("El producto con menos stock es: " + productos[menor]);
+
+        double total = 0;
+
+        for (int i = 0; i < ocupados; i++) {
+            total = total + (precios[i] * stock[i]);
+        }
+        System.out.println("Valoracion total: " + total);
+
+
     }
 
 
