@@ -1,9 +1,11 @@
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
 public class EntregaArrays {
     public static void main(String[] args) {
-        InsertarPosicion();
+        EliminarPosicion();
+
     }
     //2.5
     public static void InvertirSitio(){
@@ -52,8 +54,28 @@ public class EntregaArrays {
             }
             System.out.print("\n");
         }
-
     }
+
+    //3.2
+    public static void EliminarPosicion(){
+        Scanner sc = new Scanner(System.in);
+        int [] list = {10,20,30,40,50,60,0,0,0,0};
+        int ocupados = 6;
+        System.out.println("Introduce la posicion para eliminar");
+        int num = sc.nextInt();
+
+        if (ocupados == list.length || num < 0 || num > ocupados){
+            System.out.println("Error, la lista esta completa o posicion incorrecta");
+        }else {
+            for (int i = num; i < ocupados ; i++) {
+                list[i] = list[i + 1];
+            }
+            list[ocupados -1] = 0;
+            ocupados--;
+        }
+        System.out.println(Arrays.toString(list));
+    }
+
 
 
 
