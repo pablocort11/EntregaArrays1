@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class EntregaArrays {
     public static void main(String[] args) {
-        InvertirSitio();
+        InsertarPosicion();
     }
     //2.5
     public static void InvertirSitio(){
@@ -30,5 +30,31 @@ public class EntregaArrays {
             System.out.println(lista[i]);
         }
     }
+
+    //3.1
+    public static void InsertarPosicion(){
+        Scanner sc = new Scanner(System.in);
+        int [] list = {10,20,30,40,50,60,0,0,0,0};
+        int ocupados = 6;
+        System.out.println("Introduce la posicion");
+        int num = sc.nextInt();
+        System.out.println("Introduce el valor");
+        int valor = sc.nextInt();
+        if (ocupados == list.length || num < 0 || num > ocupados){
+            System.out.println("Error, la lista esta completa o posicion incorrecta");
+        }else {
+            for (int i = ocupados; i > num ; i--) {
+                list[i] = list[i -1];
+            }
+            list[num] = valor;
+            for (int i = 0; i < ocupados; i++) {
+                System.out.print(list[i] + " ");
+            }
+            System.out.print("\n");
+        }
+
+    }
+
+
 
 }
