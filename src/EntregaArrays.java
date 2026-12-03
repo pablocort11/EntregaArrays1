@@ -145,9 +145,10 @@ public class EntregaArrays {
             total = total + (precios[i] * stock[i]);
         }
         System.out.println("Valoracion total: " + total);
-
-
     }
+    //4.2
+
+
 
 
 
