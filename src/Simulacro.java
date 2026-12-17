@@ -200,10 +200,89 @@ public class Simulacro {
                     }
                     porctn = (cont * 100) / n;
                     System.out.println(porctn);
-
-
                     break;
 
+                case 5:
+                    int opcSanc;
+                    do {
+                        System.out.println("========= SANCIONES =========\n" +
+                                "1. Añadir jugador sancionado\n" +
+                                "2. Insertar sancionado en una posición\n" +
+                                "3. Eliminar sanción por nombre\n" +
+                                "4. Eliminar sanción por índice\n" +
+                                "5. Sustituir un jugador sancionado\n" +
+                                "6. Comprobar si un jugador está sancionado\n" +
+                                "7. Eliminar todas las sanciones\n" +
+                                "0. Volver al menú principal\n" +
+                                "=============================");
+                        System.out.println("Introduce una opcion para el menu");
+                         opcSanc = sc.nextInt();
+
+                         switch (opcSanc){
+                             case 1:
+                                 sc.nextLine();
+                                 System.out.println("Introduce el nombre del jugador que quieres meter");
+                                 String sancion = sc.nextLine();
+
+                                 for (int i = 0; i < n; i++) {
+                                     if (sancion.equalsIgnoreCase(nombres[i])){
+                                        if (sancionados.contains(nombres[i])){
+                                            System.out.println("No puedes sancionar 2 veces a un jugador");
+                                        }else {
+                                            sancionados.add(nombres[i]);
+                                        }
+                                     }
+                                 }
+                                 break;
+
+                             case 2:
+                                 System.out.println("Introduce el nombre del jugador que quieres meter");
+                                 String sancion2 = sc.nextLine();
+                                 int pos2 = -1;
+                                 sc.nextLine();
+
+                                 for (int i = 0; i < n; i++) {
+                                     if (sancion2.equalsIgnoreCase(nombres[i])){
+                                         if (sancionados.contains(nombres[i])){
+                                             System.out.println("No puedes sancionar 2 veces a un jugador");
+                                         }else {
+                                             System.out.println("Introduce la posicion en la que quieres meter el jugador");
+                                             pos2 = sc.nextInt();
+                                             if (pos2 >= 0 && pos2 <= sancionados.size()){
+                                                 sancionados.add(pos2,nombres[i]);
+                                             }else {
+                                                 System.out.println("La posicion no es valida");
+                                             }
+                                         }
+                                     }
+                                 }
+                                 break;
+
+                             case 3:
+                                 sc.nextLine();
+                                 System.out.println("Elige el nombre del jugador al que le quieras quitar la sancion");
+                                 String remvsanc = sc.nextLine();
+                                 if (sancionados.contains(remvsanc)){
+                                     sancionados.remove(remvsanc);
+                                 }else {
+                                     System.out.println("Este jugador no esta sancionado");
+                                 }
+
+                                 break;
+                         }
+
+                    }while (opcSanc != 0);
+                    break;
+                case 6:
+                    if (sancionados.isEmpty()){
+                        System.out.println("El arrayList esta vacio");
+                    }else {
+                        for (String c : sancionados){
+                            System.out.println(c);
+                        }
+                        System.out.println(sancionados.size());
+                    }
+                    break;
             }
         }while (x != 0);
     }
